@@ -238,6 +238,8 @@ async function handleOpenRouter(apiKey: string, model: string, message: string):
     headers: {
       "Authorization": `Bearer ${apiKey}`,
       "Content-Type": "application/json",
+      "HTTP-Referer": "http://localhost:5000", // Required by OpenRouter
+      "X-Title": "AI Chat Hub", // Optional app name
     },
     body: JSON.stringify({
       model: model.includes("/") ? model : "openai/gpt-4o",
@@ -247,6 +249,17 @@ async function handleOpenRouter(apiKey: string, model: string, message: string):
   });
 
   if (!response.ok) {
+    const errorText = await response.text();
+    console.error(`OpenRouter error response:`, errorText);
+    
+    if (response.status === 402) {
+      throw new Error(`OpenRouter payment required: Please add credits to your OpenRouter account at https://openrouter.ai/credits`);
+    } else if (response.status === 401) {
+      throw new Error(`OpenRouter authentication failed: Please check your API key`);
+    } else if (response.status === 400) {
+      throw new Error(`OpenRouter bad request: Please check your model selection and request format`);
+    }
+    
     throw new Error(`OpenRouter API error: ${response.status} ${response.statusText}`);
   }
 

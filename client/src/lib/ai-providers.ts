@@ -30,7 +30,7 @@ export const providerInfo = {
     color: 'bg-orange-600',
     lightColor: 'bg-orange-100',
     textColor: 'text-orange-800',
-    models: ['openai/gpt-4o', 'anthropic/claude-3-opus', 'google/gemini-pro'],
+    models: ['openai/gpt-4o', 'anthropic/claude-3-opus:beta', 'anthropic/claude-3.5-sonnet', 'google/gemini-pro-1.5'],
     description: "Access multiple models through OpenRouter",
   },
   deepseek: {
@@ -69,12 +69,18 @@ export function getModelDisplayName(model: string): string {
       return 'Claude 3.7 Sonnet';
     case 'claude-3-haiku-20240307':
       return 'Claude 3 Haiku';
+    case 'claude-3-opus:beta':
+      return 'Claude 3 Opus';
+    case 'claude-3.5-sonnet':
+      return 'Claude 3.5 Sonnet';
     case 'gemini-2.5-flash':
       return 'Gemini 2.5 Flash';
     case 'gemini-2.5-pro':
       return 'Gemini 2.5 Pro';
     case 'gemini-pro':
       return 'Gemini Pro';
+    case 'gemini-pro-1.5':
+      return 'Gemini Pro 1.5';
     case 'deepseek-chat':
       return 'DeepSeek Chat';
     case 'deepseek-coder':
